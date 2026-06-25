@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Capo — a songwriting studio for guitar. Write lyrics with chords above them, lay out tabs, transpose, export to PDF and share." />
+  <meta name="theme-color" content="#7a5c3e" />
+  <title>Capo · Songwriting Studio</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">𝄞</span>
+      <span class="brand-name">Capo</span>
+      <span class="brand-tag">songwriting studio</span>
+    </div>
+    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch theme">🌙</button>
+  </header>
+
+  <main class="app">
+    <!-- Library -->
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <button id="btn-new" class="btn btn-primary" type="button">＋ New song</button>
+        <select id="example-menu" class="select" aria-label="Insert an example song"></select>
+      </div>
+      <input id="search" class="search" type="search" placeholder="Search songs…" aria-label="Search songs" />
+      <ul id="song-list" class="song-list"></ul>
+      <div class="sidebar-foot">
+        <p>Your songs are saved automatically in this browser.</p>
+      </div>
+    </aside>
+
+    <!-- Editor + preview -->
+    <section class="workspace">
+      <div class="meta-bar">
+        <input id="m-title" class="meta-input meta-title" placeholder="Song title" aria-label="Title" />
+        <input id="m-artist" class="meta-input" placeholder="Artist / your name" aria-label="Artist" />
+        <input id="m-key" class="meta-input meta-small" placeholder="Key" aria-label="Key" />
+        <input id="m-capo" class="meta-input meta-small" placeholder="Capo" aria-label="Capo" />
+        <input id="m-tempo" class="meta-input meta-small" placeholder="BPM" aria-label="Tempo" />
+      </div>
+
+      <div class="toolbar">
+        <div class="tool-group">
+          <span class="tool-label">Transpose</span>
+          <button id="btn-down" class="btn" type="button" title="Down a semitone">♭ −</button>
+          <button id="btn-up" class="btn" type="button" title="Up a semitone">♯ +</button>
+          <label class="chk" title="Use flat names (B♭) instead of sharps (A♯)">
+            <input id="pref-flats" type="checkbox" /> flats
+          </label>
+          <span id="transpose-label" class="hint-inline" aria-live="polite"></span>
+        </div>
+        <div class="tool-group">
+          <label class="chk" title="Toggle chords on the sheet / PDF">
+            <input id="show-chords" type="checkbox" checked /> show chords
+          </label>
+        </div>
+        <div class="tool-group tool-right">
+          <button id="btn-duplicate" class="btn" type="button">Duplicate</button>
+          <button id="btn-delete" class="btn btn-danger" type="button">Delete</button>
+          <button id="btn-share" class="btn" type="button">⤴ Share</button>
+          <button id="btn-export" class="btn btn-primary" type="button">⤓ Export PDF</button>
+        </div>
+      </div>
+
+      <div class="panes">
+        <div class="pane pane-editor">
+          <div class="pane-head">
+            <span>Editor</span>
+            <button class="help-btn" type="button" id="help-btn" aria-label="Format help">?</button>
+          </div>
+          <textarea id="editor" class="editor" spellcheck="true"
+            placeholder="Write here. Put chords in [brackets] right before the word they land on:&#10;&#10;[Am]This is how a [C]chord sits above a [F]word&#10;&#10;{comment: Chorus}   makes a section label&#10;{sot} ... {eot}     wraps a tab block"></textarea>
+        </div>
+        <div class="pane pane-preview">
+          <div class="pane-head"><span>Preview · this is your PDF</span></div>
+          <div class="preview-scroll">
+            <article id="preview" class="sheet"></article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Format help -->
+  <dialog id="help-dialog" class="help-dialog">
+    <h2>Writing in Capo</h2>
+    <p>The editor uses a tiny, friendly version of <strong>ChordPro</strong>:</p>
+    <ul>
+      <li><code>[Am]</code> — a chord. Put it right before the syllable it lands on. It floats above the word in the preview.</li>
+      <li><code>{comment: Verse 1}</code> — a section label (Verse, Chorus, Bridge…).</li>
+      <li><code>{sot}</code> … <code>{eot}</code> — wrap lines to keep them as a fixed-width <strong>tab</strong> block.</li>
+      <li>Title, artist, key, capo and BPM are the boxes above the toolbar.</li>
+    </ul>
+    <p class="muted">Tip: <kbd>♯ +</kbd> / <kbd>♭ −</kbd> transpose every chord at once — handy for finding a key that fits your voice or your capo.</p>
+    <form method="dialog"><button class="btn btn-primary" type="submit">Got it</button></form>
+  </dialog>
+
+  <script src="js/chordpro.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/examples.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Small extra: open/close the format help dialog.
+    document.getElementById("help-btn").addEventListener("click", () =>
+      document.getElementById("help-dialog").showModal());
+  </script>
+</body>
+</html>
