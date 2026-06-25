@@ -1,20 +1,20 @@
 /* Capo — songwriting studio. Warm "paper & wood" palette, dark/light themes. */
 
 :root {
-  --bg: #f4ece0;
-  --bg-panel: #fbf6ee;
-  --bg-sunken: #efe5d6;
-  --ink: #2c241b;
-  --ink-soft: #6d5f4e;
-  --ink-faint: #9a8a74;
-  --line: #e0d3bf;
-  --line-strong: #cdbb9f;
-  --accent: #a8602a;        /* burnt amber — like a worn fretboard */
-  --accent-soft: #c98a4f;
-  --accent-ink: #fff;
-  --chord: #9c3d2e;         /* rust red for chord symbols */
-  --danger: #9d3b34;
-  --shadow: 0 1px 2px rgba(60, 40, 20, .08), 0 8px 24px rgba(60, 40, 20, .07);
+  --bg: #ffffff;
+  --bg-panel: #ffffff;
+  --bg-sunken: #f3f4f6;     /* cool light gray for inputs / wells */
+  --ink: #0a0a0b;           /* crisp near-black */
+  --ink-soft: #4b4d55;
+  --ink-faint: #8b8d96;
+  --line: #e7e8ec;
+  --line-strong: #d4d6dc;
+  --accent: #2563eb;        /* bright electric blue */
+  --accent-soft: #3b82f6;
+  --accent-ink: #ffffff;
+  --chord: #e11d48;         /* bright crimson for chord symbols */
+  --danger: #dc2626;
+  --shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 10px 28px rgba(15, 23, 42, .09);
   --radius: 10px;
   --mono: "SFMono-Regular", ui-monospace, "Cascadia Mono", "Roboto Mono", Menlo, Consolas, monospace;
   --sans: "Avenir Next", "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
